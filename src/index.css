@@ -1,0 +1,306 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --jdt-fg: #0f172a;
+    --jdt-muted: #334155;
+    --jdt-bg: #f4f7ff;
+    --jdt-card-bg: rgba(255, 255, 255, 0.94);
+    --jdt-card-border: rgba(56, 189, 248, 0.34);
+    --jdt-card-shadow:
+      0 14px 36px rgba(14, 165, 233, 0.16),
+      0 8px 28px rgba(139, 92, 246, 0.14),
+      0 0 0 1px rgba(255, 255, 255, 0.85) inset;
+  }
+
+  .dark {
+    --jdt-fg: #f8fafc;
+    --jdt-muted: #e2e8f0;
+    --jdt-bg: #030714;
+    --jdt-card-bg: rgba(10, 17, 42, 0.90);
+    --jdt-card-border: rgba(34, 211, 238, 0.42);
+    --jdt-card-shadow:
+      0 0 36px rgba(6, 182, 212, 0.24),
+      0 0 68px rgba(168, 85, 247, 0.22),
+      0 18px 48px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(148, 163, 184, 0.20) inset;
+  }
+
+  html {
+    font-size: 14px;
+    font-family: var(--font-body);
+    color: var(--jdt-fg);
+    background-color: var(--jdt-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
+  body {
+    color: var(--jdt-fg);
+    background-color: var(--jdt-bg);
+    overflow-x: clip;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-style: normal;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  select option {
+    background-color: #ffffff;
+    color: #0f172a;
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+
+  .dark select option {
+    background-color: #0b132b;
+    color: #f8fafc;
+  }
+}
+
+/* Clean, Slightly Thinner Modern Typography (Zero Italics, Zero Heavy Boldness) */
+.jdt-block-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+}
+
+.jdt-block-btn {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0.005em;
+}
+
+.jdt-cursive {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.01em;
+}
+
+/* Vibrant Multi-Color Luminous Aurora Canvas */
+.jdt-canvas {
+  background:
+    radial-gradient(circle at 6% 8%, rgba(6, 182, 212, 0.28), transparent 38%),
+    radial-gradient(circle at 92% 8%, rgba(168, 85, 247, 0.28), transparent 38%),
+    radial-gradient(circle at 82% 82%, rgba(16, 185, 129, 0.24), transparent 40%),
+    radial-gradient(circle at 18% 88%, rgba(236, 72, 153, 0.22), transparent 38%),
+    radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.14), transparent 48%),
+    #f4f7ff;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.dark .jdt-canvas {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(6, 182, 212, 0.36), transparent 40%),
+    radial-gradient(circle at 92% 10%, rgba(168, 85, 247, 0.40), transparent 42%),
+    radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.30), transparent 42%),
+    radial-gradient(circle at 14% 88%, rgba(236, 72, 153, 0.28), transparent 40%),
+    radial-gradient(circle at 50% 40%, rgba(59, 130, 246, 0.22), transparent 55%),
+    #030714;
+}
+
+/* Glowing Glass Surface */
+.jdt-glass {
+  background: var(--jdt-card-bg);
+  backdrop-filter: blur(18px);
+  border: 1.5px solid var(--jdt-card-border);
+  box-shadow: var(--jdt-card-shadow);
+  transition: box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.jdt-glow-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 32px rgba(6, 182, 212, 0.44),
+    0 0 58px rgba(168, 85, 247, 0.34),
+    0 18px 42px rgba(15, 23, 42, 0.16);
+}
+
+.dark .jdt-glow-hover:hover {
+  border-color: rgba(34, 211, 238, 0.85);
+  box-shadow:
+    0 0 42px rgba(34, 211, 238, 0.52),
+    0 0 80px rgba(236, 72, 153, 0.34),
+    0 20px 50px rgba(0, 0, 0, 0.78);
+}
+
+/* Multi-Color Neon Glow Tokens */
+.jdt-glow-sky {
+  box-shadow:
+    0 0 28px rgba(6, 182, 212, 0.50),
+    0 0 58px rgba(59, 130, 246, 0.28);
+}
+
+.jdt-glow-emerald {
+  box-shadow:
+    0 0 28px rgba(16, 185, 129, 0.52),
+    0 0 58px rgba(20, 184, 166, 0.28);
+}
+
+.jdt-glow-violet {
+  box-shadow:
+    0 0 30px rgba(139, 92, 246, 0.52),
+    0 0 64px rgba(236, 72, 153, 0.30);
+}
+
+.jdt-glow-rose {
+  box-shadow:
+    0 0 26px rgba(244, 63, 94, 0.36),
+    0 0 52px rgba(251, 113, 133, 0.24);
+}
+
+.jdt-glow-amber {
+  box-shadow:
+    0 0 28px rgba(245, 158, 11, 0.50),
+    0 0 56px rgba(251, 191, 36, 0.30);
+}
+
+.jdt-glow-btn {
+  box-shadow:
+    0 0 26px rgba(6, 182, 212, 0.50),
+    0 0 50px rgba(168, 85, 247, 0.38),
+    0 12px 28px rgba(236, 72, 153, 0.24);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms ease;
+}
+
+.jdt-glow-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 38px rgba(34, 211, 238, 0.72),
+    0 0 74px rgba(192, 132, 252, 0.62),
+    0 16px 36px rgba(236, 72, 153, 0.34);
+}
+
+.jdt-glow-input:focus,
+.jdt-glow-input:focus-within {
+  outline: none;
+  border-color: #06b6d4;
+  box-shadow:
+    0 0 0 3px rgba(6, 182, 212, 0.32),
+    0 0 34px rgba(6, 182, 212, 0.44),
+    0 0 60px rgba(168, 85, 247, 0.30);
+}
+
+.jdt-text-glow {
+  text-shadow:
+    0 0 22px rgba(6, 182, 212, 0.34),
+    0 0 42px rgba(168, 85, 247, 0.22);
+}
+
+.dark .jdt-text-glow {
+  text-shadow:
+    0 0 26px rgba(34, 211, 238, 0.72),
+    0 0 54px rgba(192, 132, 252, 0.56);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-18px) translateX(10px);
+    opacity: 1;
+  }
+}
+
+.jdt-particle {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 28px rgba(6, 182, 212, 0.52),
+      0 0 56px rgba(168, 85, 247, 0.36);
+  }
+  50% {
+    box-shadow:
+      0 0 46px rgba(34, 211, 238, 0.85),
+      0 0 86px rgba(236, 72, 153, 0.55);
+  }
+}
+
+.jdt-glow-ring {
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.jdt-shimmer-text {
+  background: linear-gradient(90deg, #0284c7, #7c3aed, #ec4899, #10b981, #f59e0b, #0284c7);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSweep 6s linear infinite;
+}
+
+.dark .jdt-shimmer-text {
+  background: linear-gradient(90deg, #67e8f9, #d8b4fe, #f9a8d4, #6ee7b7, #fde68a, #67e8f9);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(34, 211, 238, 0.56));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jdt-particle,
+  .jdt-glow-ring,
+  .jdt-shimmer-text {
+    animation: none !important;
+  }
+  .jdt-glow-btn:hover:not(:disabled),
+  .jdt-glow-hover:hover {
+    transform: none;
+  }
+}
+
+/* Razor-sharp, properly baseline-aligned KaTeX math symbols */
+.katex {
+  font-size: 1.04em;
+  color: inherit;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45rem 0;
+  margin: 0.5rem 0;
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix JDT: JEE Digital Test",
+  "description": "An AI-powered platform for uploading, practicing, and analyzing JEE-style examinations with precise performance insights and automated evaluation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
